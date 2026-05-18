@@ -1,57 +1,57 @@
-# EkoGokhan - Gelismis Sehir Ici Ulasim Rehberi
+# EkoGökhan - Gelişmiş Şehir İçi Ulaşım Rehberi
 
-EkoGokhan, Turkiye genelindeki bircok sehir icin gercek zamanli toplu tasima hat sorgulama, guzergah planlama, canli arac takibi ve toplu tasima karti (Kentkart) bakiye sorgulama islemlerini tek bir catida birlestiren gelismis ve moduler bir Progressive Web Application (PWA) ulasim rehberidir.
+EkoGökhan, Türkiye genelindeki birçok şehir için gerçek zamanli toplu taşıma hat sorgulama, güzergah planlama, canlı araç takibi ve toplu taşıma kartı (Kentkart) bakiye sorgulama işlemlerini tek bir çatıda birleştiren gelişmiş ve modüler bir Progressive Web Application (PWA) ulaşım rehberidir.
 
-## Temel Ozellikler
+## Temel Özellikler
 
-1. **Coklu Sehir ve Bolge Destegi**: Kocaeli, Mugla, Adana, Antalya, Canakkale, Burdur, Edirne, Safranbolu, Sivas, Yozgat ve daha bircok ilin toplu tasima durak ve guzergah verilerini barindirir.
-2. **Gercek Zamanli Arac Takibi**: Secilen hatta hizmet veren otobus, tramvay, metro, vapur ve teleferik gibi farkli ulasim araclarinin harita uzerindeki anlik konumlarini ve hareket yonlerini canli olarak gosterir.
-3. **Akilli Rota Bulucu ve Aktarma Planlayici**: Kullanicilarin harita uzerinde sectigi baslangic ve bitis noktalari arasinda en hizli dogrudan veya aktarmali ulasim rotalarini hesaplar. Alternatif guzergahlari ve tahmini yürüme mesafelerini listeler.
-4. **Etkilesimli Durak Monitoru**: Durak bazli sorgulamalarda, duraga yaklasmakta olan aktif araclari kalan durak sayisi ve metre cinsinden mesafe bilgisi ile birlikte akici animasyonlar esliginde sunar.
-5. **Kentkart Entegrasyonu**: Kullanicilarin toplu tasima kart numaralarini kaydederek anlik bakiye sorgulama ve gecmis kullanim detaylarini inceleme imkani tanir.
-6. **Cevre Durak ve Bayi Haritasi**: Leaflet.js altyapisiyla, kullanicinin mevcut konumu cevresindeki duraklari, kart dolum bayilerini (kiosk) ve onemli noktalari harita katmanlari uzerinde listeler.
-7. **PWA (Progressive Web Application) Altyapisi**: Service Worker yardimiyla yuklenebilir uygulama destegi sunar, mobil cihazlarda yerel bir uygulama gibi tam ekran ve yuksek performansla calisir.
+1. **Çoklu Şehir ve Bölge Desteği**: Kocaeli, Muğla, Adana, Antalya, Çanakkale, Burdur, Edirne, Safranbolu, Sivas, Yozgat ve daha birçok ilin toplu taşıma durak ve güzergah verilerini barındırır.
+2. **Gerçek Zamanlı Araç Takibi**: Seçilen hatta hizmet veren otobüs, tramvay, metro, vapur ve teleferik gibi farklı ulaşım araçlarının harita üzerindeki anlık konumlarını ve hareket yönlerini canlı olarak gösterir.
+3. **Akıllı Rota Bulucu ve Aktarma Planlayıcı**: Kullanıcıların harita üzerinde seçtiği başlangıç ve bitiş noktaları arasında en hızlı doğrudan veya aktarmalı ulaşım rotalarını hesaplar. Alternatif güzergahları ve tahmini yürüme mesafelerini listeler.
+4. **Etkileşimli Durak Monitörü**: Durak bazlı sorgulamalarda, durağa yaklaşmakta olan aktif araçları kalan durak sayısı ve metre cinsinden mesafe bilgisi ile birlikte akici animasyonlar eşliğinde sunar.
+5. **Kentkart Entegrasyonu**: Kullanıcıların toplu taşıma kart numaralarını kaydederek anlık bakiye sorgulama ve geçmiş kullanım detaylarını inceleme imkanı tanır.
+6. **Çevre Durak ve Bayi Haritası**: Leaflet.js altyapısıyla, kullanıcının mevcut konumu çevresindeki durakları, kart dolum bayilerini (kiosk) ve önemli noktaları harita katmanları üzerinde listeler.
+7. **PWA (Progressive Web Application) Altyapısı**: Service Worker yardımıyla yüklenebilir uygulama desteği sunar, mobil cihazlarda yerel bir uygulama gibi tam ekran ve yüksek performansla çalışır.
 
-## Proje Yapisi
+## Proje Yapısı
 
-Proje, her biri belirli bir islevi yerine getiren bagimsiz ve moduler web sayfalarindan ve merkezi bir veri katmanindan olusur:
+Proje, her biri belirli bir işlevi yerine getiren bağımsız ve modüler web sayfalarından ve merkezi bir veri katmanından oluşur:
 
-* **ekoarama/**: Uygulamanin ana giris ekranidir. Sehir secimi, hat arama, Kentkart bakiye sorgulama ve yakindaki duraklarin listelenmesi bu sayfadan yapilir.
-* **ekobul/**: Kullanicilarin harita uzerinden sectigi iki nokta arasinda otomatik rota bulma ve aktarma planlamasi yapan arama motorudur.
-* **ekodata/**: Tum sistemin veri merkezidir. Sehirlerin durak (`stops/`) ve guzergah (`routes/`) JSON verilerini, veri yukleyici yardimci scriptleri ve arac modellerini barindirir.
-* **ekodata/index.html**: Veri yapilarini incelemek, durak/rota dosyalarini canli olarak okumak ve indirmek icin tasarlanmis gelismis ve modern bir dosya gezgini panelidir.
-* **ekogokhan/**: Uygulama kok dizininden ana arama ekranina (`ekoarama/`) yonlendirme yapan gecis sayfasidir.
-* **ekoharita/**: Kullanicinin anlik konumunu merkez alarak yakindaki duraklari, kart dolum noktalarini ve onemli yerleri harita uzerinde canli olarak gosteren moduludur.
-* **ekorota/**: Belirli bir hattin guzergah cizgisini harita uzerinde cizen ve o hatta hareket eden araclari anlik konum guncellemeleriyle animasyonlu olarak takip eden moduludur.
-* **ekostop/**: Belirli bir duraga ait canli yaklasan otobus panosudur. Harita destegi ve hat detaylarina gecis baglantilari icerir.
+* **ekoarama/**: Uygulamanın ana giriş ekranıdır. Şehir seçimi, hat arama, Kentkart bakiye sorgulama ve yakındaki durakların listelenmesi bu sayfadan yapılır.
+* **ekobul/**: Kullanıcıların harita üzerinden seçtiği iki nokta arasında otomatik rota bulma ve aktarma planlaması yapan arama motorudur.
+* **ekodata/**: Tüm sistemin veri merkezidir. Şehirlerin durak (`stops/`) ve güzergah (`routes/`) JSON verilerini, veri yükleyici yardımcı scriptleri ve araç modellerini barındırır.
+* **ekodata/index.html**: Veri yapılarını incelemek, durak/rota dosyalarını canlı olarak okumak ve indirmek için tasarlanmış gelişmiş ve modern bir dosya gezgini panelidir.
+* **ekogokhan/**: Uygulama kök dizininden ana arama ekranına (`ekoarama/`) yönlendirme yapan geçiş sayfasıdır.
+* **ekoharita/**: Kullanıcının anlık konumunu merkez alarak yakındaki durakları, kart dolum noktalarını ve önemli yerleri harita üzerinde canlı olarak gösteren modülüdür.
+* **ekorota/**: Belirli bir hattın güzergah çizgisini harita üzerinde çizen ve o hatta hareket eden araçları anlık konum güncellemeleriyle animasyonlu olarak takip eden modülüdür.
+* **ekostop/**: Belirli bir durağa ait canlı yaklaşan otobüs panosudur. Harita desteği ve hat detaylarına geçiş bağlantıları içerir.
 
-## Kullanilan Teknolojiler
+## Kullanılan Teknolojiler
 
-* **Arayuz ve Tasarim**: HTML5, Vanilla CSS3 (modern cam morfizasyonu, degisken karanlik mod ve duy kararli responsive tasarimlar), Google Fonts (Rubik, Outfit, JetBrains Mono) ve Font Awesome 6.
-* **Harita ve Konum Servisleri**: Leaflet.js altyapisi, Google Maps ve OpenStreetMap harita katmanlari (Yol, Uydu, Arazi gorselemeleri), HTML5 Geolocation API.
-* **Veri ve Ag Iletisimi**: Axios (Kentkart API sorgulari icin), anlik durum takibi icin anlik Kentkart JSON servisleri ve yerel olarak depolanan statik JSON-lines veri setleri.
-* **Mobil Entegrasyon**: Progressive Web App (PWA) Manifest dosyasi, Service Worker ve iOS/Apple PWA meta etiketleri.
+* **Arayüz ve Tasarım**: HTML5, Vanilla CSS3 (modern cam morfizasyonu, değişken karanlık mod ve duyarlı responsive tasarımlar), Google Fonts (Rubik, Outfit, JetBrains Mono) ve Font Awesome 6.
+* **Harita ve Konum Servisleri**: Leaflet.js altyapısı, Google Maps ve OpenStreetMap harita katmanları (Yol, Uydu, Arazi görselleştirmeleri), HTML5 Geolocation API.
+* **Veri ve Ağ İletişimi**: Axios (Kentkart API sorguları için), anlık durum takibi için anlık Kentkart JSON servisleri ve yerel olarak depolanan statik JSON-lines veri setleri.
+* **Mobil Entegrasyon**: Progressive Web App (PWA) Manifest dosyası, Service Worker ve iOS/Apple PWA meta etiketleri.
 
-## Kurulum ve Yerel Calistirma
+## Kurulum ve Yerel Çalıştırma
 
-Proje tamamen statik dosyalardan (HTML, CSS ve JavaScript) olustugu icin herhangi bir derleme adimi gerektirmez. Yerel makinenizde calistirmak icin asagidaki yontemlerden birini kullanabilirsiniz:
+Proje tamamen statik dosyalardan (HTML, CSS ve JavaScript) oluştuğu için herhangi bir derleme adımı gerektirmez. Yerel makinenizde çalıştırmak için aşağıdaki yöntemlerden birini kullanabilirsiniz:
 
 ### Python HTTP Sunucusu ile
-Proje kok dizininde bir terminal acip asagidaki komutu calistirin:
+Proje kök dizininde bir terminal açıp aşağıdaki komutu çalıştırın:
 ```bash
 python -m http.server 8000
 ```
-Ardindan tarayicinizdan `http://localhost:8000/ekogokhan/` adresine gidin.
+Ardından tarayıcınızdan `http://localhost:8000/ekogokhan/` adresine gidin.
 
 ### Node.js http-server ile
-Node.js yuklu ise terminalde su komutu calistirin:
+Node.js yüklü ise terminalde şu komutu çalıştırın:
 ```bash
 npx http-server -p 8000
 ```
 
 ### VS Code Live Server ile
-VS Code kullaniyorsaniz, projenin kok dizinini acip sag tiklayarak "Open with Live Server" secenegini kullanabilirsiniz.
+VS Code kullanıyorsanız, projenin kök dizinini açıp sağ tıklayarak "Open with Live Server" seçeneğini kullanabilirsiniz.
 
 ## Lisans
 
-Bu proje Gokhan Ozen tarafindan gelistirilmistir. Tum haklari saklidir.
+Bu proje Gökhan Özen tarafından geliştirilmiştir. Tüm hakları saklıdır.
