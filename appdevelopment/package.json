@@ -1,0 +1,22 @@
+{
+  "name": "ekogokhan-development",
+  "version": "1.0.0",
+  "description": "EkoGökhan, Türkiye genelindeki birçok şehir için gerçek zamanli toplu taşıma hat sorgulama, güzergah planlama, canlı araç takibi ve toplu taşıma kartı (Kentkart) bakiye sorgulama işlemlerini tek bir çatıda birleştiren gelişmiş ve modüler bir Progressive Web Application (PWA) ulaşım rehberidir.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/geolocation": "^8.2.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.0"
+  }
+}
